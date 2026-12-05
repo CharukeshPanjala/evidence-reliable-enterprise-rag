@@ -1,0 +1,5 @@
+[
+  {"path":"synthetic/review-policy.txt","title":"Example review policy","text":"# Example review policy\n\nChanges require two independent reviewers.\n"},
+  {"path":"synthetic/lunch-note.txt","title":"Example lunch note","text":"# Example lunch note\n\nLunch starts at noon. This note does not set review policy.\n"},
+  {"path":"synthetic/change-log.txt","title":"Example change log","text":"# Example change log\n\nA change record lists its reviewers and approval time.\n"}
+]
