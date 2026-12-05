@@ -1,54 +1,111 @@
 # Evidence-Reliable Enterprise RAG
 
-A local research implementation for comparing meaning-based retrieval, hybrid retrieval, structure-preserving evidence and post-generation support verification.
+A local research pipeline for answering questions from documents, citing the evidence and checking claim support before releasing an answer. Uses pretrained models without task-specific training.
 
-| Method | Behavior |
-|---|---|
-| D | Dense retrieval over flat passages |
-| H | Lexical and dense rank fusion over flat passages |
-| HS | Hybrid retrieval over passages with document/section metadata |
-| HSV | Release the exact saved HS answer or abstain after cited-support checks |
+## Dataset
 
-The core preserves source hashes and offsets, selected evidence, citation identities, raw answer bytes and distinct abstention/failure states. Finding a relevant document, supporting a claim and answering a question completely are separate evaluation outcomes.
+Used [EnterpriseRAG-Bench v1.0.0](https://github.com/onyx-dot-app/EnterpriseRAG-Bench/releases/tag/v1.0.0), a benchmark of synthetic enterprise documents and questions. Selected subsets were used for retrieval and answer evaluation, without model training or fine-tuning. This was a bounded study, not a full-benchmark replication.
 
-## Start without model downloads
+Benchmark assets and private study records are kept outside this repository. The included `examples/` contain separate, invented fixtures for the public demo.
 
-Python 3.11 or newer is required for the core. The commands below use the standard library only:
+## Run the demo and tests
+
+Requires Git and Python 3.11 or newer. Clone the repository, then run:
 
 ```sh
-python3 -B -m unittest discover -s tests -v
+git clone https://github.com/CharukeshPanjala/evidence-reliable-enterprise-rag.git
+cd evidence-reliable-enterprise-rag
 python3 -B examples/offline_demo.py
+python3 -B -m unittest discover -s tests -v
 ```
 
-The demo uses invented documents, supplied ranking fixtures, a fixed example answer and supplied support verdicts. It exercises chunk provenance, rank fusion, context selection, citation parsing and exact-byte release. It performs no neural retrieval, generation or NLI inference and is not an accuracy experiment.
+Both commands use the Python standard library. The synthetic demo supplies fixed rankings, an answer and support verdicts; it performs no model inference or downloads. The 25 tests check source spans, evidence boundaries, protocol rules and exact-byte release.
 
-## Layout
+## Workflow
+
+The HS-to-HSV path:
+
+```mermaid
+flowchart TD
+    A[Documents] --> B[Passages and search indexes]
+    B --> C[Retrieve relevant evidence]
+    Q[Question] --> C
+    C --> D[Generate a cited HS answer]
+    D --> E[Check claims against cited passages]
+    E -->|Pass| F[Release the exact saved answer]
+    E -->|Fail| G[Abstain]
+```
+
+| Method | Configuration |
+|---|---|
+| D | Dense retrieval over flat passages |
+| H | Keyword and dense retrieval combined over flat passages |
+| HS | Hybrid retrieval over passages preserving document and section metadata |
+| HSV | Verify the saved HS answer, then release its exact bytes or abstain |
+
+References are kept outside retrieval and generation. Claim support and answer completeness are evaluated separately.
+
+## Example
 
 ```text
-thesis_rag/              Reusable research modules
-config/example.json     Portable configuration template
-examples/               Invented inputs and offline demo
-tests/                  Model-free boundary and protocol checks
-docs/                   Architecture, usage and release provenance
-.github/workflows/ci.yml Automatic model-free checks on GitHub
-requirements-t2.in      Recorded direct runtime dependencies
-requirements-t2.lock    Recorded dependency versions and hashes
+Document: Changes require two independent reviewers.
+Question: How many reviewers does the example policy require?
+Answer:   Changes require two independent reviewers [S1].
 ```
 
-See [usage](docs/USAGE.md) for the module workflow and [architecture](docs/ARCHITECTURE.md) for the evidence path. [Provenance](docs/PROVENANCE.md) explains the copied code and the preparation checks.
+`[S1]` identifies the supplied policy passage. In the demo, a passing supplied verdict releases the answer unchanged; a failing verdict returns `I cannot answer from the available evidence.`
 
-## Automatic checks
+## Files
 
-The [CI workflow](.github/workflows/ci.yml) runs the offline tests and synthetic demo on pushes to `main` and pull requests targeting `main`. Open **Actions** on GitHub to inspect the result. The [beginner's guide](docs/CI.md) explains edit, test, commit, push and the green/red checks. This workflow checks the portable code without loading research models or private inputs; it does not deploy an application.
+| Path | Responsibility |
+|---|---|
+| `thesis_rag/sources.py` | Source identities, passage offsets and chunking |
+| `thesis_rag/retrieval.py` | Indexing, dense/keyword search, rank fusion and context selection |
+| `thesis_rag/generation.py` | Evidence budgets, prompts and saved model answers |
+| `thesis_rag/verification.py` | Claim parsing, citation resolution and support scoring |
+| `thesis_rag/release.py` | Exact-answer release or abstention |
+| `thesis_rag/protocol.py`, `thesis_rag/evaluation.py` | Comparison safeguards and evaluation exports |
+| `config/example.json` | Model revisions and configuration template |
+| `examples/`, `tests/`, `docs/` | Synthetic demo, unit tests and detailed guides |
+| `.github/workflows/ci.yml` | Automated tests and demo on GitHub |
+| `requirements-t2.in`, `requirements-t2.lock` | Recorded model-runtime dependencies |
+| `RELEASE-MANIFEST.json` | Selected-file sizes and SHA-256 fingerprints |
 
-## Local model workflow
+Models: **Qwen3-4B-Instruct-2507** (MLX 4-bit generator), **BGE-small-en-v1.5** (embeddings) and **ModernBERT-base-nli** (support verification). Model-backed use requires local assets and caller-provided orchestration; the MLX generator targets Apple Silicon macOS. See [usage](docs/USAGE.md).
 
-The original model-backed generator uses MLX; this backend targets Apple Silicon macOS. Embedding and NLI functions use Transformers/PyTorch. The dependency files and public model revisions in the example configuration record the research environment. They are not a guarantee of compatibility with every Python version or platform. Model-backed execution was not rerun while preparing this copy.
+## Research questions
 
-Supply your own authorized documents and local model assets before calling the model-backed functions. No weights, benchmark source documents, study questions, reference answers, private traces or reviewed judgments are included. Public tests and the synthetic demo can be reproduced without those assets; the private experiments cannot be reconstructed from this folder alone.
+| RQ | Question |
+|---|---|
+| RQ1 | How does hybrid lexical-and-dense retrieval compare with dense-only retrieval in evidence recall, ranking quality and answer correctness for enterprise-style multi-document question answering? |
+| RQ2 | To what extent does preserving document headings, section boundaries and source metadata improve evidence retrieval and citation correctness compared with flat text chunking? |
+| RQ3 | How do retrieval strategy and document representation affect the completeness of supporting evidence and generated answers as the number of documents required to answer a question increases? |
+| RQ4 | To what extent does a lightweight post-generation claim-support check reduce unsupported factual claims and incorrect claim–citation links compared with an otherwise identical RAG pipeline without verification? |
+| RQ5 | How does varying an evidence-support threshold affect the trade-off between answer coverage and answer error, particularly for questions with insufficient or conflicting evidence? |
+| RQ6 | How robust are the retrieval, structure-preservation and verification configurations to irrelevant distractors, contradictory sources and missing supporting documents? |
+| RQ7 | What incremental reliability benefits and computational costs arise from combining hybrid retrieval, structure-preserving representation and claim-support verification with abstention, compared with a standard dense-retrieval RAG baseline? |
 
-## Scope
+### Short answers
 
-This is a research library and an offline demonstration, not a hosted chat service. Support verification does not guarantee truth or answer completeness. Study-specific private orchestration and approval receipts are excluded; their omission is not a claim that the private experiments are publicly reproducible.
+These describe the frozen six-case study, using provisional model judgments without independent human validation. They do not establish population-level conclusions.
 
-Source-code licensing remains an owner decision. No license grant is added by this preparation copy.
+- **RQ1:** Hybrid improved one source-ranking measure, but dense and hybrid each scored **0/6** strictly complete and correct answers.
+- **RQ2:** Structure preservation showed no consistent gain. H and HS each supplied the recorded source set in **2/6** cases; both scored **0/6** complete-correct answers.
+- **RQ3:** No source-count trend was established. Recorded sets covered four one-source and two three-source cases, with no two-source group.
+- **RQ4:** Verification withheld five answers and released one supported but incomplete answer. Checking claims did not ensure answer completeness.
+- **RQ5:** Raising the threshold reduced releases from **5/6** at threshold 0 to **0/6** at threshold 1. No released answer met strict complete-correct criteria.
+- **RQ6:** Robustness remains inconclusive: distractors and changed conflict statements did not reach prompts, and removal-case answerability remained unresolved.
+- **RQ7:** Timing, memory and storage costs were recorded. No consistent completeness benefit or general speed advantage was demonstrated by the small study.
+
+## Work completed
+
+- Implemented matched D/H/HS/HSV comparisons on EnterpriseRAG-Bench v1.0.0, followed by development diagnostics, baseline evaluation, retrieval repair and a frozen six-case study. Study stages remain separate.
+- The six-case study retained 42 generation calls and 56 output records across clean cases, controls, perturbations and timing probes. Evaluations covered retrieval, completeness, citations, threshold trade-offs, robustness exposure and resource use.
+
+This repository contains the reusable library and synthetic checks. Private corpus assets, study runners, references, raw runs and model weights are excluded; the commands above reproduce the public checks, not the private experiments.
+
+## CI and documentation
+
+Pushes to `main` and pull requests targeting `main` run the tests and demo on GitHub. Inspect results under **Actions → CI → Offline checks**. CI checks program behavior rather than model accuracy.
+
+Further reading: [architecture](docs/ARCHITECTURE.md), [usage](docs/USAGE.md), [CI guide](docs/CI.md) and [code provenance](docs/PROVENANCE.md).
