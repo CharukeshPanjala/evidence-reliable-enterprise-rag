@@ -1,0 +1,94 @@
+{
+  "schema": "sanitized-source-manifest-v1",
+  "scope": "Reusable source, documentation and synthetic fixtures; excludes private research inputs and outputs.",
+  "files": {
+    ".gitignore": {
+      "sha256": "bbc8778c16ca40cec55ca4666b786e9f287ff53e273e7a309bbfe495d5b87b40",
+      "bytes": 158
+    },
+    "README.md": {
+      "sha256": "60b5b6ecaa8847621f3e05948f11cc98e38df0706c45c0a92b30ba9b2e469d5a",
+      "bytes": 3197
+    },
+    "config/example.json": {
+      "sha256": "b1e053ceb8a1074e6d3bdecf5feb73c5a4c8a39f2f3f242cacebc92d291f872f",
+      "bytes": 2396
+    },
+    "docs/ARCHITECTURE.md": {
+      "sha256": "f92b9fca6888661ef209fd9ffca49f7189543e71d862242ac926d2420a4fe7f4",
+      "bytes": 1569
+    },
+    "docs/PROVENANCE.md": {
+      "sha256": "1df6544e7de0fb11b9a75da6ff06967f5ab68af491851c151d33f8b996f04694",
+      "bytes": 1600
+    },
+    "docs/USAGE.md": {
+      "sha256": "c35e3c30af053b890237123c624074cfd6ba9be5249ed033e0032844a3f6ac2e",
+      "bytes": 3923
+    },
+    "examples/offline_demo.py": {
+      "sha256": "4f3e42f9b1e185db61a8a12d92c18b711aab127e645382a1d33a8a09392c8895",
+      "bytes": 3258
+    },
+    "examples/questions.jsonl": {
+      "sha256": "db4fd7ccdd8904ba8ee3964546c22ed5fb927a4d8a2a6c9b137b5f1aaf4953e2",
+      "bytes": 108
+    },
+    "examples/synthetic_documents.json": {
+      "sha256": "0ce2f763e1ac485277e063fdd40f1e75a99b2cd169741fd40663ea25b8fad57f",
+      "bytes": 479
+    },
+    "requirements-t2.in": {
+      "sha256": "9f288d517afdc3ad929198054c30c418d635d89f1958313d685b4d78b01c2a88",
+      "bytes": 129
+    },
+    "requirements-t2.lock": {
+      "sha256": "0ad10376c96892df8a68e543a3290e5e896ee708c3cc8b08eacfdd8752d7b15f",
+      "bytes": 64973
+    },
+    "tests/test_portable.py": {
+      "sha256": "bf54541698e0d1879265bef25e5d9b914af6b4f40630a61733291cb0f0e9a179",
+      "bytes": 3475
+    },
+    "tests/test_protocol.py": {
+      "sha256": "d2f3e7e8640744d53afd436648ad5b28ef3d117e1f2b4c2002b5b5a459c3576b",
+      "bytes": 10750
+    },
+    "tests/test_release.py": {
+      "sha256": "f1e55ac9570ebc6add865bb84e1fd406594a135b8a50c05e137ada44ef79a21a",
+      "bytes": 2561
+    },
+    "thesis_rag/__init__.py": {
+      "sha256": "f20f1cdc0b201968b7c7363fb2be04ce2061544f16da0c2311ec6812598cc313",
+      "bytes": 80
+    },
+    "thesis_rag/evaluation.py": {
+      "sha256": "c4bcf15946c17e7d61e493c680ea07c12849119aa08189335d28be85d353a551",
+      "bytes": 28121
+    },
+    "thesis_rag/generation.py": {
+      "sha256": "ad8e62f036e3d983d393502f6755c7f28c98a73f23ba9694727e96f42e621838",
+      "bytes": 12883
+    },
+    "thesis_rag/protocol.py": {
+      "sha256": "7018d736ac449faa5eb76135ff478a4aab9d5c0809f64d1d4af687714283c2db",
+      "bytes": 6759
+    },
+    "thesis_rag/release.py": {
+      "sha256": "95ba86fcecf6d928e5379e557c501c91f5700eacfb5517efba77272f840e0864",
+      "bytes": 2225
+    },
+    "thesis_rag/retrieval.py": {
+      "sha256": "8c965e9a390e4ce761bb5c17583e739771ca8d36ab7ac98d549a60f4a96469c2",
+      "bytes": 16628
+    },
+    "thesis_rag/sources.py": {
+      "sha256": "6109e041ee6203b0cac47b8582b97d9c180fa57cc82dd597ad9fdf911d4f816d",
+      "bytes": 14113
+    },
+    "thesis_rag/verification.py": {
+      "sha256": "2ee228635ccb1c844480cb6d2c5c31b132f5655f0e60e5d8336009ea0e997524",
+      "bytes": 10433
+    }
+  }
+}

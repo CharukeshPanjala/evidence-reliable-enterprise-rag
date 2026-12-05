@@ -1,0 +1,92 @@
+{
+  "models": {
+    "generator": {
+      "repo": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "files": [
+        "README.md",
+        "added_tokens.json",
+        "chat_template.jinja",
+        "config.json",
+        "generation_config.json",
+        "merges.txt",
+        "model.safetensors",
+        "model.safetensors.index.json",
+        "special_tokens_map.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.json"
+      ]
+    },
+    "embedding": {
+      "repo": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "files": [
+        "README.md",
+        "config.json",
+        "model.safetensors",
+        "special_tokens_map.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "vocab.txt"
+      ]
+    },
+    "verifier": {
+      "repo": "tasksource/ModernBERT-base-nli",
+      "revision": "de4ab7e77845098b7fab7f6ab9d370ddff27b19c",
+      "files": [
+        "README.md",
+        "config.json",
+        "model.safetensors",
+        "special_tokens_map.json",
+        "tokenizer.json",
+        "tokenizer_config.json"
+      ]
+    }
+  },
+  "selection": {
+    "per_question": 32,
+    "hash_sample": 1024,
+    "max_documents": 1664,
+    "max_chunks": 50000,
+    "minimum_query_token_length": 3,
+    "strategy": "bm25",
+    "metadata_expansion": "question-filename-trigram-v1"
+  },
+  "retrieval": {
+    "body_tokens": 160,
+    "overlap_tokens": 32,
+    "embedding_max_tokens": 512,
+    "candidate_depth": 200,
+    "rrf_constant": 60,
+    "k": 5,
+    "batch_size": 4,
+    "selection_policy": "document_pool",
+    "max_per_source": 2,
+    "query_policy": "facets-v2-context",
+    "context_neighbor_chunks": 1
+  },
+  "generation": {
+    "evidence_tokens": 3072,
+    "prompt_tokens": 5120,
+    "max_tokens": 768,
+    "temperature": 0.0,
+    "seed": 17,
+    "max_calls": 4,
+    "max_technical_retries": 0,
+    "prompt_policy": "explicit_evidence_decisions_v1"
+  },
+  "verification": {
+    "max_tokens": 4096,
+    "release_threshold": 0.8,
+    "contradiction_threshold": 0.5,
+    "scope": "union of supplied passages explicitly cited by each factual unit"
+  },
+  "archive": "inputs/documents.zip",
+  "questions": "inputs/questions.jsonl",
+  "artifact_family": "t2",
+  "corpus_variant": "example",
+  "question_ids": [
+    "example-001"
+  ]
+}
