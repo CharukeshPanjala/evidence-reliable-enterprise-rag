@@ -11,8 +11,8 @@
       "bytes": 158
     },
     "README.md": {
-      "sha256": "5121d5598fbbe1307ccbce143852081c35f17a7706e5f45ac78318e0353db115",
-      "bytes": 7550
+      "sha256": "f06bce5efae641f15b26362888b6a3fd87bf3a97f20a7c528f0bb664fb11bbaa",
+      "bytes": 7834
     },
     "config/example.json": {
       "sha256": "b1e053ceb8a1074e6d3bdecf5feb73c5a4c8a39f2f3f242cacebc92d291f872f",
@@ -27,8 +27,8 @@
       "bytes": 4145
     },
     "docs/PROVENANCE.md": {
-      "sha256": "1df6544e7de0fb11b9a75da6ff06967f5ab68af491851c151d33f8b996f04694",
-      "bytes": 1600
+      "sha256": "789c61b49d1fd382de0bfc3e8de5f6ed15c1b938143ac38444c6174f76b336d0",
+      "bytes": 2536
     },
     "docs/USAGE.md": {
       "sha256": "c35e3c30af053b890237123c624074cfd6ba9be5249ed033e0032844a3f6ac2e",
@@ -55,8 +55,8 @@
       "bytes": 64973
     },
     "tests/test_portable.py": {
-      "sha256": "bf54541698e0d1879265bef25e5d9b914af6b4f40630a61733291cb0f0e9a179",
-      "bytes": 3475
+      "sha256": "8b987333e4b141bbb8bc53a0e9821faf71b25a70da945e34b2d6b262dc779385",
+      "bytes": 15175
     },
     "tests/test_protocol.py": {
       "sha256": "d2f3e7e8640744d53afd436648ad5b28ef3d117e1f2b4c2002b5b5a459c3576b",
@@ -71,12 +71,12 @@
       "bytes": 80
     },
     "thesis_rag/evaluation.py": {
-      "sha256": "c4bcf15946c17e7d61e493c680ea07c12849119aa08189335d28be85d353a551",
-      "bytes": 28121
+      "sha256": "44c35b1a34a93ecccaa70d47d51fbe94e4bdc099892198a4b630a43d519c0a85",
+      "bytes": 28634
     },
     "thesis_rag/generation.py": {
-      "sha256": "ad8e62f036e3d983d393502f6755c7f28c98a73f23ba9694727e96f42e621838",
-      "bytes": 12883
+      "sha256": "10ecb58c3f05d4cc8c5dc8d42c3087d28c5736b1d7d35f598903729da3765dbf",
+      "bytes": 13275
     },
     "thesis_rag/protocol.py": {
       "sha256": "7018d736ac449faa5eb76135ff478a4aab9d5c0809f64d1d4af687714283c2db",
@@ -87,16 +87,16 @@
       "bytes": 2225
     },
     "thesis_rag/retrieval.py": {
-      "sha256": "8c965e9a390e4ce761bb5c17583e739771ca8d36ab7ac98d549a60f4a96469c2",
-      "bytes": 16628
+      "sha256": "c2d77681d306bd1348989087684bec40b0188f2e33768926c5560941927399b9",
+      "bytes": 16819
     },
     "thesis_rag/sources.py": {
-      "sha256": "6109e041ee6203b0cac47b8582b97d9c180fa57cc82dd597ad9fdf911d4f816d",
-      "bytes": 14113
+      "sha256": "0b29f942233f2249b18831abfb1b55827d9c4f0486c711904e25345c14e3a9fb",
+      "bytes": 14270
     },
     "thesis_rag/verification.py": {
-      "sha256": "2ee228635ccb1c844480cb6d2c5c31b132f5655f0e60e5d8336009ea0e997524",
-      "bytes": 10433
+      "sha256": "928b9bffcc08512dee47c7fd018faa6f3aaec94d4e67b9d519fd6ad8e97f3cef",
+      "bytes": 10684
     }
   }
 }

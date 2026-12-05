@@ -411,11 +411,14 @@ def make_report(root, config, run_dir):
         blockers.append({"kind": "control_answerability_review_pending"})
     generation_by_condition = {}
     for condition, measurements in condition_timings.items():
+        measured = [value for value in measurements if value is not None]
         generation_by_condition[condition] = {
             "answers": len(measurements),
-            "seconds_total": sum(measurements),
-            "seconds_median": statistics.median(measurements),
-            "seconds_maximum": max(measurements),
+            "measured_answers": len(measured),
+            "unmeasured_answers": len(measurements) - len(measured),
+            "seconds_total": sum(measured) if measured else None,
+            "seconds_median": statistics.median(measured) if measured else None,
+            "seconds_maximum": max(measured) if measured else None,
             "generation_states": dict(condition_generation_states[condition]),
             "verification_states": dict(condition_verification_states[condition]),
         }
@@ -426,6 +429,7 @@ def make_report(root, config, run_dir):
         failed_attempts.append(json.loads(failure_path.read_text()))
     packing_audit_path = run_dir / "retrieval-packing-audit.json"
     packing_audit = json.loads(packing_audit_path.read_text()) if packing_audit_path.exists() else []
+    measured_timing = [value for value in timing if value is not None]
     report = {
         "package_id": config["package_id"],
         "stage": "T3 exploratory machine pilot" if config.get("artifact_family") == "t3" else "T2 development feasibility",
@@ -433,9 +437,11 @@ def make_report(root, config, run_dir):
         "verification_states": dict(Counter(verified)),
         "failed_generation_attempts": failed_attempts,
         "generation_seconds": {
-            "total": sum(timing),
-            "median": statistics.median(timing) if timing else None,
-            "maximum": max(timing) if timing else None,
+            "measured_answers": len(measured_timing),
+            "unmeasured_answers": len(timing) - len(measured_timing),
+            "total": sum(measured_timing) if measured_timing else None,
+            "median": statistics.median(measured_timing) if measured_timing else None,
+            "maximum": max(measured_timing) if measured_timing else None,
         },
         "generation_by_condition": generation_by_condition,
         "generation_model_load": model_load,

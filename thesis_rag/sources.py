@@ -213,12 +213,15 @@ def make_chunks(sources, tokenizer, settings):
 
 def validate_spans(sources, chunks):
     by_id = {row["source_id"]: row for row in sources}
+    source_hashes = {}
     for chunk in chunks:
         source = by_id[chunk["source_id"]]
         body = source["text"][chunk["start"]:chunk["end"]]
         if digest(body.encode()) != chunk["body_sha256"]:
             raise ValueError("chunk source offset mismatch")
-        if digest(source["text"].encode()) != chunk["source_sha256"]:
+        if chunk["source_id"] not in source_hashes:
+            source_hashes[chunk["source_id"]] = digest(source["text"].encode())
+        if source_hashes[chunk["source_id"]] != chunk["source_sha256"]:
             raise ValueError("source byte hash mismatch")
     flat = {(row["source_id"], row["start"], row["end"]) for row in chunks if row["representation"] == "flat"}
     structured = {(row["source_id"], row["start"], row["end"]) for row in chunks if row["representation"] == "structured"}

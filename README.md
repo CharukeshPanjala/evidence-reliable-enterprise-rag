@@ -19,7 +19,7 @@ python3 -B examples/offline_demo.py
 python3 -B -m unittest discover -s tests -v
 ```
 
-Both commands use the Python standard library. The synthetic demo supplies fixed rankings, an answer and support verdicts; it performs no model inference or downloads. The 25 tests check source spans, evidence boundaries, protocol rules and exact-byte release.
+Both commands use the Python standard library. The synthetic demo supplies fixed rankings, an answer and support verdicts; it performs no model inference or downloads. The 34 tests check source spans, evidence boundaries, protocol rules, runtime recovery and exact-byte release.
 
 ## Workflow
 
@@ -98,6 +98,8 @@ These describe the frozen six-case study, using provisional model judgments with
 - **RQ7:** Timing, memory and storage costs were recorded. No consistent completeness benefit or general speed advantage was demonstrated by the small study.
 
 ## Work completed
+
+Reported study results use the preserved frozen implementation. The public copy includes later runtime fixes and equivalent-work optimizations, described in [code provenance](docs/PROVENANCE.md); the experiments and their timing results were not rerun or replaced.
 
 - Implemented matched D/H/HS/HSV comparisons on EnterpriseRAG-Bench v1.0.0, followed by development diagnostics, baseline evaluation, retrieval repair and a frozen six-case study. Study stages remain separate.
 - The six-case study retained 42 generation calls and 56 output records across clean cases, controls, perturbations and timing probes. Evaluations covered retrieval, completeness, citations, threshold trade-offs, robustness exposure and resource use.

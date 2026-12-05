@@ -1,6 +1,10 @@
 # Code provenance and preparation scope
 
-The reusable modules were copied from the tested research implementation. Six modules are byte-identical. Two release-copy strings replace a personal owner marker with `local-owner`: the legacy final-artifact approval check in `sources.artifact_directory` and the reviewer-label default in `evaluation.make_review`. The retrieval, chunking, prompting, model generation, cited-support scoring and release algorithms are unchanged. The research workspace itself was not edited.
+The reusable modules originated in the frozen research implementation. `__init__.py`, `protocol.py` and `release.py` remain byte-identical to that baseline. Two initial release-copy strings replace a personal owner marker with `local-owner`: the legacy final-artifact check in `sources.artifact_directory` and the reviewer-label default in `evaluation.make_review`.
+
+Later public-copy updates reject unsafe request filenames before output writes, retain missing timing values explicitly in reports, and resume verification when an existing output matches the recomputed decision. A mismatched output is preserved and rejected. Request filenames accept ASCII letters, digits, underscores, dots and hyphens, starting with a letter or digit.
+
+The same update reuses representation vectors across queries, selects bounded rankings with the standard library while preserving tie order, and caches source hashes within each validation call. Prompts, model revisions, token budgets, score calculations and release thresholds remain unchanged. Synthetic regression checks cover ranking and retrieval equivalence, corruption detection and recovery behavior. The original research implementation, source inputs, saved results and historical timings remain unchanged; published study findings describe that frozen baseline rather than a rerun of this updated copy. End-to-end model speed improvement has not been measured.
 
 The protocol and release-policy test files are unchanged copies. Additional portable tests exercise source provenance, context expansion, prompt/reference separation and citation boundaries with invented inputs. The offline demo supplies rankings, an answer and support verdicts explicitly. None of its scores or output is a model-quality result.
 

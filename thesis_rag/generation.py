@@ -1,6 +1,7 @@
 """Local generation with immutable attempts and an explicit evidence budget."""
 
 import json
+import re
 import time
 from pathlib import Path
 
@@ -56,8 +57,14 @@ def build_prompt(record, tokenizer, settings):
     return prompt, supplied, {"evidence_tokens": tokens, "prompt_tokens": prompt_tokens, "omitted": omitted}
 
 
+def _validate_request_id(value):
+    if not isinstance(value, str) or re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", value) is None:
+        raise ValueError("request ID must be a single safe filename component")
+
+
 def prepare_retry(run_dir, request_id, previous_attempt, used_retries, retry_limit):
     """Preserve an interrupted attempt before spending the approved retry."""
+    _validate_request_id(request_id)
     if used_retries >= retry_limit or previous_attempt.get("technical_retry_of") is not None:
         raise ValueError("technical retry allowance exhausted")
     run_dir = Path(run_dir)
@@ -89,6 +96,8 @@ def prepare_retry(run_dir, request_id, previous_attempt, used_retries, retry_lim
 def generate_answers(root, config, run_dir, one_request=False):
     root, run_dir = Path(root), Path(run_dir)
     requests = read_jsonl(run_dir / "retrieval.jsonl")
+    for record in requests:
+        _validate_request_id(f"{record['question_id']}-{record['condition']}-{record['configuration']}")
     generation = config["generation"]
     ledger = root / "runs/t2/generation-attempts.jsonl"
     if config.get("development_repair") and not (root / "runs/t2/warmup.json").exists():

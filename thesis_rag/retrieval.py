@@ -1,6 +1,8 @@
 """Deterministic dense and hybrid retrieval over a fixed source snapshot."""
 
 import json
+import heapq
+import operator
 import re
 import time
 from pathlib import Path
@@ -179,7 +181,10 @@ def build_index(root, config, snapshot="clean"):
 
 
 def stable_ranks(scores, rows, limit):
-    return sorted(range(len(rows)), key=lambda index: (-float(scores[index]), rows[index]["chunk_id"]))[:limit]
+    limit = operator.index(limit)
+    if limit < 0:
+        limit = max(0, len(rows) + limit)
+    return heapq.nsmallest(limit, range(len(rows)), key=lambda index: (-float(scores[index]), rows[index]["chunk_id"]))
 
 
 def fuse_ranks(dense_ranks, lexical_ranks, constant):
@@ -248,13 +253,14 @@ def retrieve_all(root, config, snapshot="clean"):
     for representation in ("flat", "structured"):
         positions = [index for index, row in enumerate(chunks) if row["representation"] == representation]
         rows = [chunks[index] for index in positions]
+        representation_vectors = vectors[positions]
         lexical = BM25Okapi([WORD.findall(row["text"].casefold()) for row in rows])
         for question, query in zip(questions, queries):
             started = time.perf_counter()
             # The native BLAS kernel can leave floating-point flags set while
             # returning finite scores. Validate its outputs explicitly.
             with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
-                dense_scores = vectors[positions] @ query
+                dense_scores = representation_vectors @ query
             if not np.isfinite(dense_scores).all():
                 raise ValueError("nonfinite dense retrieval scores")
             lexical_scores = lexical.get_scores(WORD.findall(question["question"].casefold()))
@@ -266,7 +272,7 @@ def retrieve_all(root, config, snapshot="clean"):
                 views,view_vectors=facet_by_id[question['question_id']]
                 dense_lists=[];lexical_lists=[]
                 for view,vector in zip(views,view_vectors):
-                    with np.errstate(divide='ignore',over='ignore',invalid='ignore'):view_scores=vectors[positions]@vector
+                    with np.errstate(divide='ignore',over='ignore',invalid='ignore'):view_scores=representation_vectors@vector
                     if not np.isfinite(view_scores).all():raise ValueError('nonfinite facet scores')
                     dense_lists.append(stable_ranks(view_scores,rows,settings['candidate_depth']))
                     lexical_lists.append(stable_ranks(lexical.get_scores(WORD.findall(view.casefold())),rows,settings['candidate_depth']))

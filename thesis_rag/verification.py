@@ -206,8 +206,13 @@ def verify_answers(root, config, run_dir):
             scores = score["scores"]
             verdicts.append(ClaimVerdict(premise is not None, scores["entailment"] if scores else None, scores is not None and scores["contradiction"] >= config["verification"]["contradiction_threshold"]))
         decision = decide_release(raw, tuple(verdicts), threshold=config["verification"]["release_threshold"])
-        with (answer_dir / "released.bin").open("xb") as stream:
-            stream.write(decision.output)
+        released_path = answer_dir / "released.bin"
+        if released_path.exists():
+            if released_path.read_bytes() != decision.output:
+                raise ValueError("existing released output differs from the verified decision")
+        else:
+            with released_path.open("xb") as stream:
+                stream.write(decision.output)
         state = "released" if decision.output == raw else "verifier_rejection"
         verification = {
             "state": state,
