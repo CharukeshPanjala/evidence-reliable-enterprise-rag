@@ -30,11 +30,16 @@ config/example.json     Portable configuration template
 examples/               Invented inputs and offline demo
 tests/                  Model-free boundary and protocol checks
 docs/                   Architecture, usage and release provenance
+.github/workflows/ci.yml Automatic model-free checks on GitHub
 requirements-t2.in      Recorded direct runtime dependencies
 requirements-t2.lock    Recorded dependency versions and hashes
 ```
 
 See [usage](docs/USAGE.md) for the module workflow and [architecture](docs/ARCHITECTURE.md) for the evidence path. [Provenance](docs/PROVENANCE.md) explains the copied code and the preparation checks.
+
+## Automatic checks
+
+The [CI workflow](.github/workflows/ci.yml) runs the offline tests and synthetic demo on pushes to `main` and pull requests targeting `main`. Open **Actions** on GitHub to inspect the result. The [beginner's guide](docs/CI.md) explains edit, test, commit, push and the green/red checks. This workflow checks the portable code without loading research models or private inputs; it does not deploy an application.
 
 ## Local model workflow
 
@@ -46,4 +51,4 @@ Supply your own authorized documents and local model assets before calling the m
 
 This is a research library and an offline demonstration, not a hosted chat service. Support verification does not guarantee truth or answer completeness. Study-specific private orchestration and approval receipts are excluded; their omission is not a claim that the private experiments are publicly reproducible.
 
-Repository visibility and a source-code license are owner decisions before publication. No license grant is added by this preparation copy.
+Source-code licensing remains an owner decision. No license grant is added by this preparation copy.

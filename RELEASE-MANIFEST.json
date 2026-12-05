@@ -2,13 +2,17 @@
   "schema": "sanitized-source-manifest-v1",
   "scope": "Reusable source, documentation and synthetic fixtures; excludes private research inputs and outputs.",
   "files": {
+    ".github/workflows/ci.yml": {
+      "sha256": "6c75b14424ef26ae1f75db284b6eedf63fc7b981077500255dd7fd29a2a287dc",
+      "bytes": 825
+    },
     ".gitignore": {
       "sha256": "bbc8778c16ca40cec55ca4666b786e9f287ff53e273e7a309bbfe495d5b87b40",
       "bytes": 158
     },
     "README.md": {
-      "sha256": "60b5b6ecaa8847621f3e05948f11cc98e38df0706c45c0a92b30ba9b2e469d5a",
-      "bytes": 3197
+      "sha256": "3343f8c8b96a8006c3c19aff518a025f88822baa1e0ea6c9bda6231472311739",
+      "bytes": 3655
     },
     "config/example.json": {
       "sha256": "b1e053ceb8a1074e6d3bdecf5feb73c5a4c8a39f2f3f242cacebc92d291f872f",
@@ -17,6 +21,10 @@
     "docs/ARCHITECTURE.md": {
       "sha256": "f92b9fca6888661ef209fd9ffca49f7189543e71d862242ac926d2420a4fe7f4",
       "bytes": 1569
+    },
+    "docs/CI.md": {
+      "sha256": "30844b4ea362a3709823630101ece2ec2941d7da5baf43d0953f53ccf27724ed",
+      "bytes": 4145
     },
     "docs/PROVENANCE.md": {
       "sha256": "1df6544e7de0fb11b9a75da6ff06967f5ab68af491851c151d33f8b996f04694",
