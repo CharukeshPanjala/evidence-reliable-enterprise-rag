@@ -1,46 +1,54 @@
 {
-  "schema": "sanitized-source-manifest-v1",
-  "scope": "Reusable source, documentation and synthetic fixtures; excludes private research inputs and outputs.",
+  "schema": "sanitized-source-manifest-v2",
+  "scope": "Portable code, synthetic checks and sanitized AREP-002 aggregates only; excludes manuscripts and private study records.",
   "files": {
     ".github/workflows/ci.yml": {
       "sha256": "6c75b14424ef26ae1f75db284b6eedf63fc7b981077500255dd7fd29a2a287dc",
       "bytes": 825
     },
     ".gitignore": {
-      "sha256": "bbc8778c16ca40cec55ca4666b786e9f287ff53e273e7a309bbfe495d5b87b40",
-      "bytes": 158
+      "sha256": "7b478d4ad73b3ca095a1c921152376790fe0f49536108355ad2e7b6246f357ed",
+      "bytes": 315
     },
     "README.md": {
-      "sha256": "f06bce5efae641f15b26362888b6a3fd87bf3a97f20a7c528f0bb664fb11bbaa",
-      "bytes": 7834
+      "sha256": "bbebdce75596e994905c4fc978c18d4a6081015682aae181dd88ac5ca8072427",
+      "bytes": 6688
     },
     "config/example.json": {
-      "sha256": "b1e053ceb8a1074e6d3bdecf5feb73c5a4c8a39f2f3f242cacebc92d291f872f",
-      "bytes": 2396
+      "sha256": "36cdb96d67a6b63d697753f2f7f0884ed3e89ff7d2a9f356049a2ff07b059c4d",
+      "bytes": 2626
     },
     "docs/ARCHITECTURE.md": {
-      "sha256": "f92b9fca6888661ef209fd9ffca49f7189543e71d862242ac926d2420a4fe7f4",
-      "bytes": 1569
+      "sha256": "a909960574d747643a757b64b3a1e885f407bb53fd207edaf304b565afea0333",
+      "bytes": 2700
     },
     "docs/CI.md": {
-      "sha256": "30844b4ea362a3709823630101ece2ec2941d7da5baf43d0953f53ccf27724ed",
-      "bytes": 4145
+      "sha256": "814f1e470d43004541d4c6bc4af975bc190ea602834d173b70e7038a4ab87620",
+      "bytes": 1689
     },
     "docs/PROVENANCE.md": {
-      "sha256": "789c61b49d1fd382de0bfc3e8de5f6ed15c1b938143ac38444c6174f76b336d0",
-      "bytes": 2536
+      "sha256": "406308599f3893f01b6c1d96792bac20028206d76beae81206aa8346d80f1ed1",
+      "bytes": 3587
+    },
+    "docs/RESEARCH-RESULTS.md": {
+      "sha256": "7101d63c9a34ab288db7783bbbe3c755c0578125cc8796f1f068da9896af40cc",
+      "bytes": 5884
     },
     "docs/USAGE.md": {
-      "sha256": "c35e3c30af053b890237123c624074cfd6ba9be5249ed033e0032844a3f6ac2e",
-      "bytes": 3923
+      "sha256": "48336e4fde67a87fec670bcd1988b28635e897c4f4ffc89192d2e084703683cb",
+      "bytes": 5873
     },
     "examples/offline_demo.py": {
-      "sha256": "4f3e42f9b1e185db61a8a12d92c18b711aab127e645382a1d33a8a09392c8895",
-      "bytes": 3258
+      "sha256": "6be5c13bcbac109a3f43cffde3914a1c3afc6b92cdd1969e63453a2e5f7cb859",
+      "bytes": 4564
     },
     "examples/questions.jsonl": {
       "sha256": "db4fd7ccdd8904ba8ee3964546c22ed5fb927a4d8a2a6c9b137b5f1aaf4953e2",
       "bytes": 108
+    },
+    "examples/section_documents.json": {
+      "sha256": "bb64d23fcdb74d013906bcf6374ce54c5083ba964f7ee2114a1cd26112f361b7",
+      "bytes": 218
     },
     "examples/synthetic_documents.json": {
       "sha256": "0ce2f763e1ac485277e063fdd40f1e75a99b2cd169741fd40663ea25b8fad57f",
@@ -54,6 +62,10 @@
       "sha256": "0ad10376c96892df8a68e543a3290e5e896ee708c3cc8b08eacfdd8752d7b15f",
       "bytes": 64973
     },
+    "results/arep-002-summary.json": {
+      "sha256": "b9c3b2b88d2cee9cbfb79011c4ec649928423c6db181a51d951e508a3b6da99c",
+      "bytes": 11576
+    },
     "tests/test_portable.py": {
       "sha256": "8b987333e4b141bbb8bc53a0e9821faf71b25a70da945e34b2d6b262dc779385",
       "bytes": 15175
@@ -65,6 +77,22 @@
     "tests/test_release.py": {
       "sha256": "f1e55ac9570ebc6add865bb84e1fd406594a135b8a50c05e137ada44ef79a21a",
       "bytes": 2561
+    },
+    "tests/test_saved_score_replay.py": {
+      "sha256": "653fd8b14915138e31f32186e3b9a7bbbccafff92e44940e1fe51f87affbba44",
+      "bytes": 1702
+    },
+    "tests/test_section_aware.py": {
+      "sha256": "2651634798584739c6cff0fc9fe1aacc8eff1480826418e3919cc4faf1a94a8f",
+      "bytes": 4675
+    },
+    "tests/test_section_index.py": {
+      "sha256": "d7096cd05a47570c9acc76340ee4b11531194df6abd03f313dc97b4d874446bb",
+      "bytes": 2800
+    },
+    "tests/test_section_retrieval.py": {
+      "sha256": "dad1fd5bb2b7c7b508b67b28133c7a4826077d408c9a0da577dd4ebb2a02d522",
+      "bytes": 2780
     },
     "thesis_rag/__init__.py": {
       "sha256": "f20f1cdc0b201968b7c7363fb2be04ce2061544f16da0c2311ec6812598cc313",
@@ -89,6 +117,22 @@
     "thesis_rag/retrieval.py": {
       "sha256": "c2d77681d306bd1348989087684bec40b0188f2e33768926c5560941927399b9",
       "bytes": 16819
+    },
+    "thesis_rag/saved_score_replay.py": {
+      "sha256": "5f99525cda840eb9a499fe22fbc7b092a4c566a6c9a55828b4ba94cbc78db6f6",
+      "bytes": 1593
+    },
+    "thesis_rag/section_aware.py": {
+      "sha256": "4e5724938b73c999064bb31a6ab03a5b1884ecbd65ac279f9c9d61d088642927",
+      "bytes": 9452
+    },
+    "thesis_rag/section_index.py": {
+      "sha256": "2da81ffaf4c581d15dfc099d0cc9236e2f3ea03db6fa443872d98b1582c948d4",
+      "bytes": 2684
+    },
+    "thesis_rag/section_retrieval.py": {
+      "sha256": "64d4ca22e1ea40f6d8e7ddcec8b7725886938ba2a5ae26a795d59e60d9cad8b3",
+      "bytes": 3969
     },
     "thesis_rag/sources.py": {
       "sha256": "0b29f942233f2249b18831abfb1b55827d9c4f0486c711904e25345c14e3a9fb",

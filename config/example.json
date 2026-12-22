@@ -88,5 +88,10 @@
   "corpus_variant": "example",
   "question_ids": [
     "example-001"
-  ]
+  ],
+  "section_aware_example": {
+    "policy": "hs-s-section-boundaries-v1",
+    "context_rule": "same section only",
+    "adapter": "Caller supplies manifest-bound cached vectors; this example is not an execution authorisation"
+  }
 }

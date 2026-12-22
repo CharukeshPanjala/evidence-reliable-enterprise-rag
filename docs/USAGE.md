@@ -49,3 +49,13 @@ No package installation, model download or live model run is performed by the of
 Runtime question projection must discard reference answers, answer facts and expected-source fields. Index the source snapshot before using references to check coverage. Keep the same question/history, model, prompt, decoding and budgets when comparing methods. Use saved HS bytes for HSV rather than generating a second answer.
 
 The example tokenizer is intentionally simple and only serves model-free tests. Its counts are not pretrained tokenizer counts. The real model functions must use their pinned tokenizers and enforce their actual input/output budgets.
+
+## Section-aware utilities and saved-score replay
+
+The demo now also uses `examples/section_documents.json`, an invented two-section document. Its character-tokenizer windows test exact offsets and same-section expansion; they are not pretrained token counts or live retrieval results. In an already provisioned environment, use `section_aware.make_section_chunks` with the pinned real tokenizer, then `section_index.load_section_index` and `section_retrieval.retrieve_section_aware` with caller-built manifests/vectors. These optional interfaces need the recorded NumPy/rank_bm25 dependencies; neither tests nor demo install them. Run the same unit-test command using that existing environment to exercise optional vector tests.
+
+The generic verification leaf helpers `factual_units`, `cited_union` and `score_union` can be orchestrated by an authorised application over exact saved bytes. The legacy `verify_answers` dispatcher remains historical HS-only; it is not advertised as an HS-S CLI. The caller must enforce source isolation, limits, failure preservation and saved-byte release. No model run is authorised by a configuration example.
+
+For deterministic evaluation, `saved_score_replay.replay(saved, labels=None)` takes rows containing only `raw` bytes and `verdicts`. Optional separate labels must be True, False or None and cannot affect release decisions. Unknown is never replaced with zero. The default saved-score grid is `(0,.2,.4,.6,.8,.9,1)`; the study operating point remains .8. The helper does not score a model, calibrate or tune a threshold. It handles successful saved answers; callers retain generator abstention and pipeline failure separately.
+
+Historical `evaluation.make_report` outputs retain their original T2/development gate meaning. Current amended closure is documented by the [sanitized results](../results/arep-002-summary.json) and [provenance](RESEARCH-RESULTS.md), rather than rewriting old gates as passed.

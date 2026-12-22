@@ -11,3 +11,9 @@ The protocol and release-policy test files are unchanged copies. Additional port
 The `final` artifact namespace retains its historical fixed-study shape; the portable example uses `artifact_family=t2` and `corpus_variant=example`. The private orchestrator, native records, real questions, references, judgments, raw outputs, weights, credentials, personal paths and Git history are not distributed. Local preparation evidence is kept outside this folder.
 
 Only the selected text source files, synthetic fixtures, configuration template and documentation belong in this copy. `.gitignore` is an additional convenience; the selected-file manifest and archive inspection establish what was actually packaged. Successful model-free checks do not certify live model setup or public reproduction of withheld experiments.
+
+## AREP-002 integration
+
+The current copy adds the existing source-bound section chunker, cached-vector adapter and manifest-bound index loader, with applicable synthetic tests. A small model-free saved-score replay helper retains unknown semantic labels and undefined zero-coverage risk. The original research modules, inputs and all historical results/timings remain preserved privately. No study inference or new human assessment was run to update this release.
+
+[The seven-RQ summary](RESEARCH-RESULTS.md) supersedes the older public short answers for current findings. Historical AI-assessed HS/HSV and later separately confirmed resolved HS-S results are not pooled. The raw parent review remains unattested; no operational score becomes evaluation gold. AREP-002 permits closure with limitations while original unmet requirements stay unmet. This portable code includes runtime repairs and is not claimed to be the exact full-model reproduction of every historical run. Manuscripts and raw research records are outside this publication scope.

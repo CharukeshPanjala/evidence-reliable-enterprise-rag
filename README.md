@@ -1,77 +1,54 @@
 # Evidence-Reliable Enterprise RAG
 
-A local research pipeline for answering questions from documents, citing the evidence and checking claim support before releasing an answer. Uses pretrained models without task-specific training.
+Portable research components and synthetic checks for enterprise-style multi-document question answering. Uses pretrained models without task-specific training. The completed six-case record retains negative and unavailable findings under AREP-002; no section-aware verification reliability gain was established.
 
-## Dataset
+## Run the synthetic demo and tests
 
-Used [EnterpriseRAG-Bench v1.0.0](https://github.com/onyx-dot-app/EnterpriseRAG-Bench/releases/tag/v1.0.0), a benchmark of synthetic enterprise documents and questions. Selected subsets were used for retrieval and answer evaluation, without model training or fine-tuning. This was a bounded study, not a full-benchmark replication.
-
-Benchmark assets and private study records are kept outside this repository. The included `examples/` contain separate, invented fixtures for the public demo.
-
-## Run the demo and tests
-
-Requires Git and Python 3.11 or newer. Clone the repository, then run:
+Requires Python 3.11 or newer. From a clone of this repository:
 
 ```sh
-git clone https://github.com/CharukeshPanjala/evidence-reliable-enterprise-rag.git
-cd evidence-reliable-enterprise-rag
 python3 -B examples/offline_demo.py
 python3 -B -m unittest discover -s tests -v
 ```
 
-Both commands use the Python standard library. The synthetic demo supplies fixed rankings, an answer and support verdicts; it performs no model inference or downloads. The 34 tests check source spans, evidence boundaries, protocol rules, runtime recovery and exact-byte release.
+The demo uses invented documents, supplied ranking orders, a fixed answer and supplied support verdicts. Its section-aware extension uses a synthetic character tokenizer and preserves unknown evaluation labels. It performs zero model calls, installs or downloads. Model-free tests cover exact-byte release, missing timing, source spans, protocol constraints, section boundaries and saved-score replay. Optional cached-vector tests run only when NumPy/rank_bm25 are already present and report explicit skips otherwise. See [CI checks](docs/CI.md).
 
-## Workflow
+## Methods and completed findings
 
-The HS-to-HSV path:
-
-```mermaid
-flowchart TD
-    A[Documents] --> B[Passages and search indexes]
-    B --> C[Retrieve relevant evidence]
-    Q[Question] --> C
-    C --> D[Generate a cited HS answer]
-    D --> E[Check claims against cited passages]
-    E -->|Pass| F[Release the exact saved answer]
-    E -->|Fail| G[Abstain]
-```
-
-| Method | Configuration |
+| Method | Meaning |
 |---|---|
 | D | Dense retrieval over flat passages |
-| H | Keyword and dense retrieval combined over flat passages |
-| HS | Hybrid retrieval over passages preserving document and section metadata |
-| HSV | Verify the saved HS answer, then release its exact bytes or abstain |
+| H | Lexical/dense hybrid over flat passages |
+| Historical HS | Metadata-prefixed structured evidence and historical context selection |
+| Historical HSV | Verify the exact saved HS answer; release it unchanged or abstain |
+| HS-S | Later explicit section-bounded chunking and neighbour expansion |
+| Verified HS-S | Apply the unchanged verifier to the saved HS-S answer; reported separately from historical HSV |
 
-References are kept outside retrieval and generation. Claim support and answer completeness are evaluated separately.
+Accepted D/H Recall@5 is 0.2333/0.3004 and nDCG@5 is 0.1788/0.2732, with 0/6 complete-correct answers in both arms. H/HS-S effects are mixed: Recall@5 0.3004/0.2670, nDCG@5 0.2732/0.3285 and macro full-support citation precision 0.4099/0.3558. No clean method yields a complete-correct answer.
 
-## Example
+Historical AI assessment describes one supported but incomplete HSV release. The later section-aware verifier releases one of six answers; existing accepted resolved judgments support none of its six claims or eleven claim-citation pairs. **No reliability gain was established in the section-aware verification comparison.** Historical AI units, resolved inherited-context claims and operational scores remain separate.
 
-```text
-Document: Changes require two independent reviewers.
-Question: How many reviewers does the example policy require?
-Answer:   Changes require two independent reviewers [S1].
-```
+All seven original questions close with disclosed limitations under AREP-002; original unmet validation requirements remain unmet. Additional review was waived, not passed. Independent validation and reviewer repeatability are unclaimed. No two-source result, direct contradictory-statement robustness, removal answerability or section-aware perturbation result is established. [Complete findings and provenance](docs/RESEARCH-RESULTS.md) and [aggregate data](results/arep-002-summary.json) provide the denominators and boundaries.
 
-`[S1]` identifies the supplied policy passage. In the demo, a passing supplied verdict releases the answer unchanged; a failing verdict returns `I cannot answer from the available evidence.`
+## Dataset and access
 
-## Files
+Used [EnterpriseRAG-Bench v1.0.0](https://github.com/onyx-dot-app/EnterpriseRAG-Bench/releases/tag/v1.0.0), a simulated-enterprise benchmark. This was a bounded study rather than a full-benchmark replication. Private corpus assets, real questions/reference text, raw answers/prompts, review records, weights, indexes, credentials and manuscripts are excluded. The synthetic examples are separate invented fixtures. Successful tests do not establish full-model reproducibility or academic acceptance.
+
+## Portable components
 
 | Path | Responsibility |
 |---|---|
-| `thesis_rag/sources.py` | Source identities, passage offsets and chunking |
-| `thesis_rag/retrieval.py` | Indexing, dense/keyword search, rank fusion and context selection |
-| `thesis_rag/generation.py` | Evidence budgets, prompts and saved model answers |
-| `thesis_rag/verification.py` | Claim parsing, citation resolution and support scoring |
-| `thesis_rag/release.py` | Exact-answer release or abstention |
-| `thesis_rag/protocol.py`, `thesis_rag/evaluation.py` | Comparison safeguards and evaluation exports |
-| `config/example.json` | Model revisions and configuration template |
-| `examples/`, `tests/`, `docs/` | Synthetic demo, unit tests and detailed guides |
-| `.github/workflows/ci.yml` | Automated tests and demo on GitHub |
-| `requirements-t2.in`, `requirements-t2.lock` | Recorded model-runtime dependencies |
+| `thesis_rag/sources.py`, `retrieval.py` | Source identities, original chunking and dense/lexical fusion |
+| `thesis_rag/section_aware.py` | Exact section boundaries, hierarchy, windows and section-local expansion |
+| `thesis_rag/section_retrieval.py`, `section_index.py` | Retrieval from caller-supplied cached vectors with manifest-bound loading |
+| `thesis_rag/generation.py`, `verification.py` | Original model-backed leaf interfaces; orchestration/assets remain caller-owned |
+| `thesis_rag/release.py` | Release exact saved bytes or abstain; unknown scores fail eligibility |
+| `thesis_rag/saved_score_replay.py` | Deterministic threshold replay with separate evaluation labels and undefined zero-coverage risk |
+| `thesis_rag/protocol.py`, `evaluation.py` | Original safeguards and historical trace/report interfaces |
+| `examples/`, `tests/`, `config/example.json` | Invented checks and a configuration template, not execution authority |
 | `RELEASE-MANIFEST.json` | Selected-file sizes and SHA-256 fingerprints |
 
-Models: **Qwen3-4B-Instruct-2507** (MLX 4-bit generator), **BGE-small-en-v1.5** (embeddings) and **ModernBERT-base-nli** (support verification). Model-backed use requires local assets and caller-provided orchestration; the MLX generator targets Apple Silicon macOS. See [usage](docs/USAGE.md).
+Models remain pinned Qwen3-4B-Instruct-2507 (MLX 4-bit), BGE-small-en-v1.5 and ModernBERT-base-nli. Live use requires existing local models, dependencies and caller-provided orchestration/resource controls; the MLX generator targets Apple Silicon macOS. No live model setup or withheld experiment is reproduced by these commands.
 
 ## Research questions
 
@@ -85,29 +62,7 @@ Models: **Qwen3-4B-Instruct-2507** (MLX 4-bit generator), **BGE-small-en-v1.5** 
 | RQ6 | How robust are the retrieval, structure-preservation and verification configurations to irrelevant distractors, contradictory sources and missing supporting documents? |
 | RQ7 | What incremental reliability benefits and computational costs arise from combining hybrid retrieval, structure-preserving representation and claim-support verification with abstention, compared with a standard dense-retrieval RAG baseline? |
 
-### Short answers
 
-These describe the frozen six-case study, using provisional model judgments without independent human validation. They do not establish population-level conclusions.
+## Documentation and CI
 
-- **RQ1:** Hybrid improved one source-ranking measure, but dense and hybrid each scored **0/6** strictly complete and correct answers.
-- **RQ2:** Structure preservation showed no consistent gain. H and HS each supplied the recorded source set in **2/6** cases; both scored **0/6** complete-correct answers.
-- **RQ3:** No source-count trend was established. Recorded sets covered four one-source and two three-source cases, with no two-source group.
-- **RQ4:** Verification withheld five answers and released one supported but incomplete answer. Checking claims did not ensure answer completeness.
-- **RQ5:** Raising the threshold reduced releases from **5/6** at threshold 0 to **0/6** at threshold 1. No released answer met strict complete-correct criteria.
-- **RQ6:** Robustness remains inconclusive: distractors and changed conflict statements did not reach prompts, and removal-case answerability remained unresolved.
-- **RQ7:** Timing, memory and storage costs were recorded. No consistent completeness benefit or general speed advantage was demonstrated by the small study.
-
-## Work completed
-
-Reported study results use the preserved frozen implementation. The public copy includes later runtime fixes and equivalent-work optimizations, described in [code provenance](docs/PROVENANCE.md); the experiments and their timing results were not rerun or replaced.
-
-- Implemented matched D/H/HS/HSV comparisons on EnterpriseRAG-Bench v1.0.0, followed by development diagnostics, baseline evaluation, retrieval repair and a frozen six-case study. Study stages remain separate.
-- The six-case study retained 42 generation calls and 56 output records across clean cases, controls, perturbations and timing probes. Evaluations covered retrieval, completeness, citations, threshold trade-offs, robustness exposure and resource use.
-
-This repository contains the reusable library and synthetic checks. Private corpus assets, study runners, references, raw runs and model weights are excluded; the commands above reproduce the public checks, not the private experiments.
-
-## CI and documentation
-
-Pushes to `main` and pull requests targeting `main` run the tests and demo on GitHub. Inspect results under **Actions → CI → Offline checks**. CI checks program behavior rather than model accuracy.
-
-Further reading: [architecture](docs/ARCHITECTURE.md), [usage](docs/USAGE.md), [CI guide](docs/CI.md) and [code provenance](docs/PROVENANCE.md).
+[Architecture](docs/ARCHITECTURE.md), [usage](docs/USAGE.md), [code provenance](docs/PROVENANCE.md) and [CI](docs/CI.md) distinguish the frozen research from later portable utilities. Pushes to main and pull requests run offline tests and the synthetic demo; inspect the actual Actions run for the commit being used. CI checks program behavior rather than research accuracy.

@@ -16,3 +16,15 @@ __pycache__/
 /private/
 /audit/
 *.zip
+
+# Private research assets and manuscript deliveries are outside this release.
+models/
+corpus/
+indexes/
+runs/
+references/
+reviews/
+thesis/
+*.pdf
+*.zip
+.env*

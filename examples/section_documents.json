@@ -1,0 +1,7 @@
+[
+  {
+    "title": "Invented section fixture",
+    "path": "synthetic/section-policy.txt",
+    "text": "# Reviews\nChanges require two independent reviewers.\n# Rollback\nRollback requires the incident owner.\n"
+  }
+]

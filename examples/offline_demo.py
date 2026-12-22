@@ -58,4 +58,18 @@ def demonstrate():
         rejecting_verdict_state=rejected.status,rejection_output=rejected.output.decode(),packing=packing)
 
 
-if __name__=='__main__':print(json.dumps(demonstrate(),indent=2))
+def section_example():
+    from thesis_rag.section_aware import make_section_chunks,validate_section_chunks
+    from thesis_rag.saved_score_replay import replay
+    class CharacterFixtureTokenizer:
+        def encode(self,text,add_special_tokens=False):return list(text)+([0,0] if add_special_tokens else [])
+        def __call__(self,text,**kwargs):return {'offset_mapping':[(i,i+1) for i in range(len(text))]}
+    documents=json.loads((ROOT/'examples/section_documents.json').read_text());sources=[]
+    for d in documents:sources.append(dict(source_id='invented-section-source',archive_path=d['path'],sha256=digest(d['text'].encode()),text=d['text'],title=d['title'],source_type='synthetic'))
+    tok=CharacterFixtureTokenizer();settings=dict(body_tokens=40,overlap_tokens=8,embedding_max_tokens=512)
+    chunks=make_section_chunks(sources,tok,settings);validate_section_chunks(sources,chunks,tok,settings)
+    raw=b'Invented fixed answer [S1].'
+    curve=replay([dict(raw=raw,verdicts=[ClaimVerdict(True,.8)])],labels=None)
+    return dict(scope='Invented section-boundary fixture and supplied score, not research/model predictions',chunk_count=len(chunks),section_paths=[c['section_path'] for c in chunks],unknown_label_replay=curve)
+if __name__=='__main__':
+    value=demonstrate();value['HS_S_synthetic_fixture']=section_example();print(json.dumps(value,indent=2))

@@ -1,0 +1,433 @@
+{
+  "schema": "sanitized-arep-002-aggregates-v1",
+  "cohort": {
+    "questions": 6,
+    "scope": "Same six purposive E6 questions; no population inference or independent validation",
+    "demonstrated_source_strata": {
+      "one_source": 4,
+      "two_source": 0,
+      "three_source": 2
+    }
+  },
+  "policy": {
+    "amendments": [
+      "AREP-001",
+      "AREP-002"
+    ],
+    "closure": "with_disclosed_limitations",
+    "original_validation_requirements_passed": false,
+    "additional_review": "waived",
+    "repeatability": "unmeasured",
+    "independent_validation": false
+  },
+  "first_pass_retrieval": {
+    "D": {
+      "N": 6,
+      "recorded_source_sets_supplied": 2,
+      "macro_recorded_span_unit_recall": 0.16666666666666666,
+      "historical_ai_complete_correct": 0,
+      "mean_recall_at_5": 0.2333333333333333,
+      "mean_ndcg_at_5": 0.17875117564482726,
+      "sufficient_packets": 1,
+      "human_complete_correct": 0,
+      "human_unknown": 0
+    },
+    "H": {
+      "N": 6,
+      "recorded_source_sets_supplied": 2,
+      "macro_recorded_span_unit_recall": 0.2875457875457876,
+      "historical_ai_complete_correct": 0,
+      "mean_recall_at_5": 0.30036630036630035,
+      "mean_ndcg_at_5": 0.2731533411595594,
+      "sufficient_packets": 1,
+      "human_complete_correct": 0,
+      "human_unknown": 0
+    }
+  },
+  "section_aware": {
+    "H": {
+      "N": 6,
+      "recorded_source_sets_present": 2,
+      "mean_supplied_passages": 3.8333333333333335,
+      "mean_evidence_tokens": 1699.0,
+      "mean_prompt_tokens": 1950.0,
+      "mean_recall_at_5": 0.30036630036630035,
+      "mean_ndcg_at_5": 0.2731533411595594,
+      "sufficient_packets": 1,
+      "complete_correct": 0,
+      "claim_units": 43,
+      "original_parser_units": 28,
+      "citation_links": 55,
+      "resolved_links": 55,
+      "factual_units": 43,
+      "valid_links": 22,
+      "partial_links": 9,
+      "supported_claim_units": 19,
+      "macro_citation_full_support_precision": 0.40993265993265987,
+      "macro_relevant_contribution_rate": 0.5757575757575758,
+      "macro_union_support_rate": 0.5069444444444444,
+      "macro_citation_coverage": 1.0
+    },
+    "HS-S": {
+      "N": 6,
+      "recorded_source_sets_present": 1,
+      "mean_supplied_passages": 4.5,
+      "mean_evidence_tokens": 1756.5,
+      "mean_prompt_tokens": 2007.5,
+      "mean_recall_at_5": 0.26703296703296703,
+      "mean_ndcg_at_5": 0.3285113572895368,
+      "sufficient_packets": 0,
+      "complete_correct": 0,
+      "claim_units": 42,
+      "original_parser_units": 30,
+      "citation_links": 70,
+      "resolved_links": 70,
+      "factual_units": 42,
+      "valid_links": 26,
+      "partial_links": 24,
+      "supported_claim_units": 24,
+      "macro_citation_full_support_precision": 0.3557692307692308,
+      "macro_relevant_contribution_rate": 0.6313492063492063,
+      "macro_union_support_rate": 0.5167748917748918,
+      "macro_citation_coverage": 1.0
+    }
+  },
+  "historical_clean": {
+    "D": {
+      "N": 6,
+      "states": {
+        "generated": 6
+      },
+      "correctness_labels": {
+        "partly_correct": 3,
+        "incorrect": 3
+      },
+      "strict_correct": 0,
+      "unknown": 0,
+      "strict_correct_rate_lower": 0.0,
+      "strict_correct_rate_upper": 0.0,
+      "substantive_answers": 6,
+      "coverage": 1.0,
+      "selective_strict_errors": 6,
+      "selective_unknown": 0,
+      "selective_error_lower": 1.0,
+      "selective_error_upper": 1.0,
+      "parser_units": 36,
+      "support_labels": {
+        "partial": 24,
+        "supported": 8,
+        "unsupported": 4
+      },
+      "citation_contribution_labels": {
+        "contributes": 37
+      }
+    },
+    "H": {
+      "N": 6,
+      "states": {
+        "generated": 6
+      },
+      "correctness_labels": {
+        "partly_correct": 4,
+        "incorrect": 2
+      },
+      "strict_correct": 0,
+      "unknown": 0,
+      "strict_correct_rate_lower": 0.0,
+      "strict_correct_rate_upper": 0.0,
+      "substantive_answers": 6,
+      "coverage": 1.0,
+      "selective_strict_errors": 6,
+      "selective_unknown": 0,
+      "selective_error_lower": 1.0,
+      "selective_error_upper": 1.0,
+      "parser_units": 28,
+      "support_labels": {
+        "partial": 16,
+        "supported": 9,
+        "not_applicable": 1,
+        "unsupported": 2
+      },
+      "citation_contribution_labels": {
+        "contributes": 30,
+        "not_applicable": 2,
+        "irrelevant": 1
+      }
+    },
+    "HS": {
+      "N": 6,
+      "states": {
+        "generated": 6
+      },
+      "correctness_labels": {
+        "incorrect": 2,
+        "partly_correct": 4
+      },
+      "strict_correct": 0,
+      "unknown": 0,
+      "strict_correct_rate_lower": 0.0,
+      "strict_correct_rate_upper": 0.0,
+      "substantive_answers": 6,
+      "coverage": 1.0,
+      "selective_strict_errors": 6,
+      "selective_unknown": 0,
+      "selective_error_lower": 1.0,
+      "selective_error_upper": 1.0,
+      "parser_units": 28,
+      "support_labels": {
+        "partial": 14,
+        "supported": 10,
+        "unsupported": 4
+      },
+      "citation_contribution_labels": {
+        "contributes": 29,
+        "irrelevant": 1
+      }
+    },
+    "HSV": {
+      "N": 6,
+      "states": {
+        "verifier_rejection": 5,
+        "released": 1
+      },
+      "correctness_labels": {
+        "withheld": 5,
+        "partly_correct": 1
+      },
+      "strict_correct": 0,
+      "unknown": 0,
+      "strict_correct_rate_lower": 0.0,
+      "strict_correct_rate_upper": 0.0,
+      "substantive_answers": 1,
+      "coverage": 0.16666666666666666,
+      "selective_strict_errors": 1,
+      "selective_unknown": 0,
+      "selective_error_lower": 1.0,
+      "selective_error_upper": 1.0,
+      "parser_units": 1,
+      "support_labels": {
+        "supported": 1
+      },
+      "citation_contribution_labels": {
+        "contributes": 1
+      }
+    }
+  },
+  "historical_replay": [
+    {
+      "condition": "clean",
+      "threshold": 0,
+      "N": 6,
+      "released": 5,
+      "coverage": 0.8333333333333334,
+      "known_strict_errors": 5,
+      "unknown": 0,
+      "error_lower": 1.0,
+      "error_upper": 1.0
+    },
+    {
+      "condition": "clean",
+      "threshold": 0.2,
+      "N": 6,
+      "released": 5,
+      "coverage": 0.8333333333333334,
+      "known_strict_errors": 5,
+      "unknown": 0,
+      "error_lower": 1.0,
+      "error_upper": 1.0
+    },
+    {
+      "condition": "clean",
+      "threshold": 0.4,
+      "N": 6,
+      "released": 4,
+      "coverage": 0.6666666666666666,
+      "known_strict_errors": 4,
+      "unknown": 0,
+      "error_lower": 1.0,
+      "error_upper": 1.0
+    },
+    {
+      "condition": "clean",
+      "threshold": 0.6,
+      "N": 6,
+      "released": 2,
+      "coverage": 0.3333333333333333,
+      "known_strict_errors": 2,
+      "unknown": 0,
+      "error_lower": 1.0,
+      "error_upper": 1.0
+    },
+    {
+      "condition": "clean",
+      "threshold": 0.8,
+      "N": 6,
+      "released": 1,
+      "coverage": 0.16666666666666666,
+      "known_strict_errors": 1,
+      "unknown": 0,
+      "error_lower": 1.0,
+      "error_upper": 1.0
+    },
+    {
+      "condition": "clean",
+      "threshold": 0.9,
+      "N": 6,
+      "released": 1,
+      "coverage": 0.16666666666666666,
+      "known_strict_errors": 1,
+      "unknown": 0,
+      "error_lower": 1.0,
+      "error_upper": 1.0
+    },
+    {
+      "condition": "clean",
+      "threshold": 1,
+      "N": 6,
+      "released": 0,
+      "coverage": 0.0,
+      "known_strict_errors": 0,
+      "unknown": 0,
+      "error_lower": null,
+      "error_upper": null
+    }
+  ],
+  "section_aware_replay": [
+    {
+      "threshold": 0,
+      "N": 6,
+      "coverage": 0.8333333333333334,
+      "released": 5,
+      "known_strict_errors": 5,
+      "unknown": 0,
+      "risk": 1.0,
+      "error_lower": 1.0,
+      "error_upper": 1.0
+    },
+    {
+      "threshold": 0.2,
+      "N": 6,
+      "coverage": 0.16666666666666666,
+      "released": 1,
+      "known_strict_errors": 1,
+      "unknown": 0,
+      "risk": 1.0,
+      "error_lower": 1.0,
+      "error_upper": 1.0
+    },
+    {
+      "threshold": 0.4,
+      "N": 6,
+      "coverage": 0.16666666666666666,
+      "released": 1,
+      "known_strict_errors": 1,
+      "unknown": 0,
+      "risk": 1.0,
+      "error_lower": 1.0,
+      "error_upper": 1.0
+    },
+    {
+      "threshold": 0.6,
+      "N": 6,
+      "coverage": 0.16666666666666666,
+      "released": 1,
+      "known_strict_errors": 1,
+      "unknown": 0,
+      "risk": 1.0,
+      "error_lower": 1.0,
+      "error_upper": 1.0
+    },
+    {
+      "threshold": 0.8,
+      "N": 6,
+      "coverage": 0.16666666666666666,
+      "released": 1,
+      "known_strict_errors": 1,
+      "unknown": 0,
+      "risk": 1.0,
+      "error_lower": 1.0,
+      "error_upper": 1.0
+    },
+    {
+      "threshold": 0.9,
+      "N": 6,
+      "coverage": 0.16666666666666666,
+      "released": 1,
+      "known_strict_errors": 1,
+      "unknown": 0,
+      "risk": 1.0,
+      "error_lower": 1.0,
+      "error_upper": 1.0
+    },
+    {
+      "threshold": 1,
+      "N": 6,
+      "coverage": 0.0,
+      "released": 0,
+      "known_strict_errors": 0,
+      "unknown": 0,
+      "risk": null,
+      "error_lower": null,
+      "error_upper": null
+    }
+  ],
+  "section_aware_verification": {
+    "raw_N": 6,
+    "released": 1,
+    "coverage": 0.16666666666666666,
+    "raw": {
+      "claim_units": 42,
+      "supported_claim_units": 24,
+      "citation_links": 70,
+      "full_support_links": 26,
+      "partial_support_links": 24
+    },
+    "released_totals": {
+      "claim_units": 6,
+      "supported_claim_units": 0,
+      "citation_links": 11,
+      "full_support_links": 0,
+      "partial_support_links": 0
+    },
+    "complete_answer_risk": {
+      "released": 1,
+      "known_strict_errors": 1,
+      "unknown": 0,
+      "risk": 1.0,
+      "error_lower": 1.0,
+      "error_upper": 1.0
+    }
+  },
+  "provenance": {
+    "historical": "Provisional unblinded AI assessment; exact assessor revision unrecorded; operational NLI excluded from gold.",
+    "first_pass": "Preserved accepted single-student first pass and corrections, with AI/reference assistance and bounded family constraints.",
+    "section_aware": "Derived resolved review with separately recorded personal confirmation; raw submitted parent attestation remains false, no retroattestation.",
+    "units": "Historical compound parser units and resolved inherited-context claims/pairs have different scope; do not pool.",
+    "NLI": "Operational support scores are not evaluation judgments."
+  },
+  "unavailable": [
+    "prospective two-source result",
+    "direct contradictory-policy prompt exposure",
+    "removal answerability",
+    "section-aware perturbation robustness",
+    "independent validation",
+    "review repeatability",
+    "controlled service latency"
+  ],
+  "resources": {
+    "NLI_pairs": 26,
+    "NLI_dispatch_seconds": 25.769527167081833,
+    "model_load_seconds": 10.495701959123835,
+    "scoring_with_tokenization_seconds": 12.891738501843065,
+    "sampled_RSS_peak_bytes": 1665761280,
+    "sampled_available_min_bytes": 3208380416,
+    "recorded_package_seconds": 65.31516095856205,
+    "scoped_storage_bytes": 40968,
+    "E1_new_generations": 6,
+    "E1_new_passage_embeddings": 10184,
+    "global_generation_attempts": 203,
+    "global_generation_ceiling": 204,
+    "remaining_generation_slot": "technical retry reserve, unused",
+    "cost_scope": "Recorded dispatch includes startup/load/scoring/teardown; nested stage times overlap and must not be added. Earlier missing timings remain unmeasured."
+  }
+}
